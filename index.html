@@ -1852,6 +1852,12 @@ void main() {
 .m-row>.card{width:clamp(340px,33vw,500px);flex:none}
 .m-fly{position:fixed;z-index:95;pointer-events:none;object-fit:cover;box-shadow:0 30px 80px rgba(0,0,0,.45)}
 @media (max-width:420px){[aria-label=Profiles] a{padding-inline:11px!important;font-size:14px!important}}
+/* lock scrolling on the root, so the body never becomes a scroll box and the pinned row stays put */
+html:has(body.lb-lock){overflow:hidden}
+body.lb-lock{overflow-x:clip!important;overflow-y:visible!important}
+/* the open project reads over a quiet backdrop */
+#work div:has(>.card){transition:opacity .3s ease}
+body.lb-lock #work div:has(>.card){opacity:.05}
 </style>
 <script>window.__mb=()=>{window.__mb=null;
 (()=>{
